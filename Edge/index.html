@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light"><title>Blink · 一瞬</title>
+<link rel="icon" href="art/48.png"><link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<div class="wrap">
+  <aside class="demoOnly guide">
+    <div class="eyebrow"><i></i> BLINK &nbsp; / &nbsp; 交互试玩</div>
+    <h1>先写下一句<span>。</span><br>网页可以慢慢开</h1>
+    <p>在右侧打几个字，试试「就绪后填入」。<br>等六秒，看看它会出现在什么地方。</p>
+    <div class="fake">
+      <div class="fakeTop"><i></i><i></i><i></i><strong id="otherTitle"></strong></div>
+      <div class="fakeBody"><div id="otherState"></div><div class="meter"><i id="bar"></i></div>
+        <textarea id="other" placeholder="模拟网页的输入框" aria-label="模拟网页输入框" maxlength="20000"></textarea>
+        <div class="fakeFoot"><small>仅在本页模拟，不会发送</small><button id="resetOther">清空模拟框</button></div>
+      </div>
+    </div>
+  </aside>
+  <main class="panel">
+    <header>
+      <button id="cat" type="button" disabled aria-hidden="true"><img draggable="false" src="art/blink.svg" width="33" height="33" alt=""></button><b class="brand">Blink</b>
+      <span class="tag" id="tag">一瞬</span><div class="spacer"></div>
+      <button id="wake" type="button" title="展开一瞬" aria-label="展开一瞬"><img draggable="false" src="art/blink.svg" alt="" width="26" height="26"><b id="parkCount"></b></button>
+      <button class="demoOnly replay" id="replay" title="重新模拟网页等待"><i data-i="repeat"></i>重播 6 秒</button>
+      <button class="smallOnly" id="switcher" aria-label="切换对话" title="按发消息时间查看对话">
+        <span id="runGroup"><i data-i="pulse"></i>进行中 <b id="runNumber">0</b></span>
+        <span id="backGroup"><i data-i="chevron"></i>返回</span>
+      </button>
+      <button class="smallOnly" id="miniCount" title="查看有更新的对话">待看 0</button>
+
+      <button class="smallOnly icon" id="fold" title="收起输入区" aria-label="收起输入区"><i data-i="minus"></i></button>
+      <button class="icon" id="pin" aria-label="置顶为挂件" title="置顶为挂件" aria-pressed="false"><i data-i="pin"></i></button>
+      <button class="smallOnly icon" id="quit" title="关闭挂件" aria-label="关闭挂件"><i data-i="x"></i></button>
+      <button class="icon" id="plus"  aria-label="新建 ChatGPT 标签页" title="新建 ChatGPT 标签页"><i data-i="plus"></i></button>
+      <button class="icon" id="settings" aria-label="设置" title="设置"><i data-i="tune"></i></button>
+    </header>
+    <section id="watch" aria-label="任务首页">
+      <div id="watchRows" tabindex="-1" role="list" aria-label="任务动态"></div>
+      <div id="watchEmpty" hidden>打开 ChatGPT 对话后，就能在这里看进度。<button id="emptyCreate">新建对话</button></div>
+      <div class="watchFoot">
+        <button id="allFromHome" title="按我发消息的时间查看全部对话">全部对话 <span id="allNumber"></span><i data-i="chevron"></i></button>
+        <button id="extraLive" title="查看全部进行中的任务"></button>
+        <div class="spacer"></div>
+        <button id="nap" aria-label="省内存" title="省内存 · 闲置 12 小时"><i data-i="leaf"></i></button>
+        <button id="keyHelp"  title="快捷键 · ?" aria-label="快捷键"><i data-i="keyboard"></i></button>
+        <div id="watchSize" role="group" aria-label="首页显示条数">
+          <button data-cap="3" aria-label="显示 3 条" title="显示 3 条">3</button>
+          <button data-cap="5" aria-label="显示 5 条" title="显示 5 条">5</button>
+          <button data-cap="7" aria-label="显示 7 条" title="显示 7 条">7</button>
+        </div>
+      </div>
+    </section>
+    <section class="card" id="card">
+      <div class="detailBar"><strong id="detailName"></strong><button id="detailClose" title="收起详情 · Esc" aria-label="收起详情">收起<i data-i="chevron"></i></button></div>
+      <div class="target">
+        <i data-i="pen"></i><span id="to">临时草稿</span>
+        <button id="last" title="读取已加载网页的最近回复，不切换标签" hidden><span id="lastLabel">看回复</span></button>
+        <button id="jump"  title="转到目标" aria-label="转到目标"><span>打开</span><i data-i="up"></i></button>
+      </div>
+      <button id="miniPreview" title="展开最近回复" aria-label="展开最近回复" hidden><span></span><i data-i="chevron"></i></button>
+      <section id="reader" tabindex="-1" aria-label="本对话的最近回复" hidden>
+        <div class="readHead"><button id="shrink" title="收起回复" aria-label="收起回复"><i data-i="chevron"></i><span id="readSource">最近回复</span></button><div class="spacer"></div>
+          <button id="recheck" title="重新读取" aria-label="重新读取"><i data-i="repeat"></i></button>
+          <button id="clipReply" title="复制回复" aria-label="复制回复"><i data-i="copy"></i></button>
+        </div>
+        <div id="response" tabindex="0" aria-live="polite"></div>
+      </section>
+      <div class="entry">
+      <div id="photos" aria-label="图片草稿" hidden></div>
+      <input id="chooseFiles" type="file" multiple accept="image/png,image/jpeg,image/webp" hidden>
+      <textarea id="draft"  spellcheck="false" placeholder="现在就可以写…" maxlength="20000" aria-label="独立草稿"></textarea>
+      <div class="measures"><span id="save">本次会话暂存</span><div class="spacer"></div>
+        <button class="icon" id="photo" title="添加图片 · 也可以直接粘贴或拖入" aria-label="添加图片"><i data-i="photo"></i></button>
+        <button id="copy" class="copy" title="复制草稿" aria-label="复制"><i data-i="copy"></i><span>复制</span></button>
+        <button class="primary" id="fill" title="Ctrl + Enter 填入并打开网页，仍需手动发送"><span id="fillText">填入网页</span> <i data-i="arrow"></i></button>
+        <button class="primary" id="send" title="只向上方选中的对话提交一次，不切换标签" hidden><span id="sendText">后台发送</span><i data-i="send"></i></button>
+      </div>
+      </div>
+    </section>
+    <button id="peek" hidden><i data-i="bookmark"></i><span id="peekText"></span><i data-i="chevron"></i></button>
+    <div id="note" role="status" aria-live="polite" hidden></div>
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="按状态筛选">
+        <button data-f="all" aria-pressed="true">全部 <em id="total"></em></button>
+        <button data-f="unread" aria-pressed="false">待看 <em id="count"></em></button>
+        <button data-f="run" aria-pressed="false">进行中</button>
+      </div>
+      <div class="spacer"></div>
+      <button class="icon" id="search" aria-label="搜索标题" title="搜索标题" hidden><i data-i="search"></i></button>
+      <button id="next" title="查看下一条更新">下一条 <i data-i="next"></i></button>
+    </div>
+    <div class="searchline" id="searchline" hidden><input id="query" placeholder="搜索对话标题或来源" type="search" autocomplete="off" aria-label="按对话标题或来源搜索"><button class="icon" id="dismiss" title="收起搜索" aria-label="收起搜索"><i data-i="x"></i></button></div>
+    <div id="list" role="list" aria-label="对话列表"></div>
+    <footer>
+      <button id="diag" title="查看当前对话的加载耗时"><i data-i="pulse"></i><span id="diagName">耗时</span></button>
+      <button id="drafts"><i data-i="files"></i><span id="savedCount">草稿</span></button>
+      <div class="spacer"></div><span class="local"><span class="led"></span><span id="localText">仅在本机</span></span>
+    </footer>
+  </main>
+</div>
+<dialog id="modal"><div class="dialogHead"><b id="dialogTitle"></b><button class="icon" id="close" title="关闭" aria-label="关闭"><i data-i="x"></i></button></div><div id="dialogBody"></div></dialog>
+<script src="common.js"></script><script src="dispatch.js"></script><script src="trail.js"></script><script src="seen.js"></script><script src="bridge.js"></script><script src="pictures.js"></script><script src="widget.js"></script><script src="board.js"></script><script src="keys.js"></script><script src="rest.js"></script><script src="ui.js"></script>
+</body></html>

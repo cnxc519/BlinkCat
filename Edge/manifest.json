@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "Blink · 一瞬",
+  "version": "2.0.0",
+  "minimum_chrome_version": "116",
+  "description": "在桌面跟踪多条 ChatGPT 和 Codex 主会话。点整行打开原对话，点右侧气泡看进度、写回复。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoQiPtovytlqT93nqwexFGZpJYfykW1E8GpBaabibOXR6zOmBeXPN2EGgufXpN9htGDmO7jekOG4jaO0e4pMXgn6Y5W1CusR4/T2o8wlperlG6sflU6LJXZQG+FRY4WbUbplpu+Xaj74Etv6gOalMOm6E4SBhZsTu+rePyfbKsMwtREv+NvIjVF6KZtrWwoDtHs/U8yHaIt9zq89rppCCdhik4FUMO3WsafyRsn7me32OFdfhbW/LU7dTdxAsAYFptW24WjPvn13kREQeAZy16KVO6qrWq7yo1nkUXapEbpFDMCO9QaLMRFEoWT2xMFWRrnxUkLj53LKKPXyrBqoT4wIDAQAB",
+  "icons": {
+    "16": "art/16.png",
+    "32": "art/32.png",
+    "48": "art/48.png",
+    "128": "art/128.png"
+  },
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "scripting"
+  ],
+  "optional_permissions": [
+    "nativeMessaging",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "打开 Blink · 一瞬"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+K"
+      },
+      "description": "打开或聚焦一瞬小窗"
+    },
+    "jump": {
+      "suggested_key": {
+        "default": "Alt+J"
+      },
+      "description": "跳到下一个有更新的 ChatGPT 网页"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "observe.js",
+        "turns.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "incognito": "not_allowed",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; frame-src 'none'"
+  }
+}
